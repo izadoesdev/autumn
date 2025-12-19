@@ -395,7 +395,7 @@ order by dr.period;
 				organizationId: org?.id,
 				customerId: params.customer_id,
 				startDate: finalStartDate,
-				endDate: finalEndDate,
+				endDate: finalEndDate,	
 				env: env,
 			},
 		});

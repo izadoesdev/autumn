@@ -1,18 +1,20 @@
 import { type AttachResponseV1, AttachResponseV1Schema } from "@autumn/shared";
-import { AttachBodyV0Schema } from "../../../../../shared/api/billing/attach/prevVersions/attachBodyV0";
+import { AttachBodyV0Schema } from "@api/billing/attach/prevVersions/attachBodyV0";
 import {
 	AffectedResource,
 	applyResponseVersionChanges,
-} from "../../../../../shared/api/versionUtils/versionUtils";
-import { createRoute } from "../../../honoMiddlewares/routeHandler";
-import { checkStripeConnections } from "../../customers/attach/attachRouter";
-import { getAttachParams } from "../../customers/attach/attachUtils/attachParams/getAttachParams";
-import { getAttachBranch } from "../../customers/attach/attachUtils/getAttachBranch";
-import { getAttachConfig } from "../../customers/attach/attachUtils/getAttachConfig";
-import { runAttachFunction } from "../../customers/attach/attachUtils/getAttachFunction";
-import { handleAttachErrors } from "../../customers/attach/attachUtils/handleAttachErrors";
-import { insertCustomItems } from "../../customers/attach/attachUtils/insertCustomItems";
-import { attachToInvoiceResponse } from "../../invoices/invoiceUtils";
+} from "@api/versionUtils/versionUtils";
+import { createRoute } from "@/honoMiddlewares/routeHandler";
+import { checkStripeConnections } from "@/internal/customers/attach/attachRouter";
+import {
+	getAttachParams,
+	getAttachBranch,
+	getAttachConfig,
+	runAttachFunction,
+	handleAttachErrors,
+	insertCustomItems,
+} from "@/internal/customers/attach/attachUtils";
+import { attachToInvoiceResponse } from "@/internal/invoices/invoiceUtils";
 
 export const handleAttachV2 = createRoute({
 	body: AttachBodyV0Schema,
